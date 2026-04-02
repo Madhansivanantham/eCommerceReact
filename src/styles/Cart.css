@@ -176,3 +176,47 @@
     padding: 0.25rem;
   }
 }
+
+/* Dark mode overrides (body class is controlled by ThemeContext) */
+body.dark .cart-container h1 {
+  color: #e5e7eb;
+}
+
+body.dark .empty-cart {
+  background: #0f172a;
+  border: 1px solid #223055;
+}
+
+body.dark .cart-item {
+  background: #0f172a;
+  border-color: #223055;
+}
+
+body.dark .cart-item-details h3 {
+  color: #e5e7eb;
+}
+
+body.dark .cart-item-price,
+body.dark .cart-item-quantity,
+body.dark .cart-item-total {
+  color: #cbd5e1;
+}
+
+body.dark .cart-item-total {
+  color: #e5e7eb;
+}
+
+body.dark .cart-summary {
+  background: #0f172a;
+  border: 1px solid #223055;
+}
+
+body.dark .cart-summary h2 {
+  color: #e5e7eb;
+}
+
+body.dark .window-size-display {
+  background: #0f172a;
+  border-color: #22c55e;
+  color: #e5e7eb;
+}

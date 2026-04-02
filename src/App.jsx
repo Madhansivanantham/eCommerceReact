@@ -2,6 +2,7 @@
 import './App.css'
 import { createContext, useContext, useEffect, useReducer, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 import Home from './pages/Home';
 import AddProduct from './pages/AddProduct';
 import Cart from './pages/Cart';
@@ -265,9 +266,11 @@ const AppContent = () => {
 
 const App = () => {
   return (
-    <CartProvider>
-      <AppContent />
-    </CartProvider>
+    <ThemeProvider>
+      <CartProvider>
+        <AppContent />
+      </CartProvider>
+    </ThemeProvider>
   );
 };
 
