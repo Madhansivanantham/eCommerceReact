@@ -25,6 +25,11 @@ body {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 
+.header-landing {
+  background: rgba(47, 58, 118, 0.8);
+  backdrop-filter: blur(10px);
+}
+
 .header-content {
   max-width: 1200px;
   margin: 0 auto;
@@ -43,6 +48,7 @@ body {
   display: flex;
   align-items: center;
   gap: 20px;
+  flex-wrap: wrap;
 }
 
 .main-nav a {
@@ -71,7 +77,25 @@ body {
   flex: 1;
   padding: 40px 20px;
 }
+.landing-main {
+  position: relative;
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
 
+.landing-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(rgba(128, 128, 128, 0.3), rgba(128, 128, 128, 0.3)),
+    url('https://wallpapers.com/images/hd/e-commerce-pictures-oczk28nicklle4zm.jpg') no-repeat center center;
+  background-size: cover;
+  z-index: -1;
+}
 .search-section {
   max-width: 1400px;
   margin: 0 auto 20px;
@@ -690,6 +714,42 @@ body {
   transform: translateY(-1px);
 }
 
+.auth-user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.landing-card {
+  max-width: 720px;
+  margin: 20px auto;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  display: grid;
+  gap: 14px;
+  text-align: center;
+  color: #333;
+}
+
+.landing-user-greet {
+  font-weight: 700;
+  color: #2b3470;
+}
+
+.login-card {
+  max-width: 400px;
+  margin: 20px auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  display: grid;
+  gap: 14px;
+  text-align: center;
+}
+
 /* Light/Dark theme overrides (body class is controlled by ThemeContext) */
 body.light {
   background-color: #f5f5f5;
@@ -859,4 +919,86 @@ body.dark .cancel-btn:hover {
 body.dark .theme-toggle-btn {
   border-color: rgba(96, 165, 250, 0.6);
   background: rgba(96, 165, 250, 0.18);
+}
+
+body.dark .landing-card {
+  background: #0f172a;
+  border: 1px solid #223055;
+}
+
+body.dark .landing-user-greet {
+  color: #a5b4fc;
+}
+
+.product-detail {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.product-detail-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.product-detail-image {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.product-detail-info h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.product-detail-info .product-price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2b3470;
+  margin-bottom: 20px;
+}
+
+.product-detail-info .product-description {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.product-detail-info .product-stock {
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.product-detail-info .reviews-section {
+  margin-bottom: 20px;
+}
+
+.product-detail-info .quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.product-detail-info .quantity-controls button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.product-detail-info .quantity-value {
+  font-size: 1.2rem;
+  min-width: 40px;
+  text-align: center;
+}
+
+.login-texts {
+  color: grey;
 }

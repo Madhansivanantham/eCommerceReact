@@ -33,7 +33,7 @@ function AddProduct({ products, setProducts}) {
       };
       setProducts([...products, newProduct])
       setFormData({ name: '', stock: '', price: '', image: '' });
-      navigate('/');
+      navigate('/shop');
     } else {
       alert('Please fill in all fields');
     }
@@ -100,7 +100,7 @@ function AddProduct({ products, setProducts}) {
               <button 
                 type="button" 
                 className="cancel-btn"
-                onClick={() => navigate('/')}
+                onClick={() => navigate('/shop')}
               >
                 Cancel
               </button>

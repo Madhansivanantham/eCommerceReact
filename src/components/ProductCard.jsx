@@ -20,8 +20,10 @@ function ProductCard({ product, onAddToCart, reviewCount = 0 }) {
 
   return (
     <div className="product-card">
-      <img src={product.image} alt={product.name} className="product-image" />
-      <h2 className="product-name">{product.name}</h2>
+      <Link to={`/products/${product.id}`}>
+        <img src={product.image} alt={product.name} className="product-image" />
+        <h2 className="product-name">{product.name}</h2>
+      </Link>
       <p className="product-price">₹{product.price}</p>
 
       <p className="product-stock">

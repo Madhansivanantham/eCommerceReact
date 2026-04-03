@@ -1,150 +1,24 @@
 
 import './App.css'
-import { createContext, useContext, useEffect, useReducer, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
+import { AuthProvider } from './context/AuthContext';
+import { CartProvider, useCart } from './context/CartContext';
+import useProducts from './hooks/useProducts';
+import ProtectedRoute from './components/ProtectedRoute';
+import Landing from './pages/Landing';
 import Home from './pages/Home';
 import AddProduct from './pages/AddProduct';
 import Cart from './pages/Cart';
 import ProductReviews from './pages/ProductReviews';
+import Login from './pages/Login';
+import ProductDetail from './pages/ProductDetail';
 
-const CART_STORAGE_KEY = 'cartItems';
-const CartContext = createContext(null);
-
-function getInitialCartItems() {
-  try {
-    const storedValue = localStorage.getItem(CART_STORAGE_KEY);
-    if (!storedValue) return [];
-
-    const parsedValue = JSON.parse(storedValue);
-    return Array.isArray(parsedValue) ? parsedValue : [];
-  } catch (error) {
-    console.error('Failed to read cart items from localStorage:', error);
-    return [];
-  }
-}
-
-function cartReducer(state, action) {
-  switch (action.type) {
-    case 'ADD_ITEM': {
-      const { product, quantity } = action.payload;
-      const existingItem = state.find((item) => item.id === product.id);
-
-      if (existingItem) {
-        return state.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
-        );
-      }
-
-      return [
-        ...state,
-        {
-          id: product.id,
-          name: product.name,
-          price: product.price,
-          image: product.image,
-          quantity,
-        },
-      ];
-    }
-
-    case 'REMOVE_ITEM':
-      return state.filter((item) => item.id !== action.payload.productId);
-
-    case 'UPDATE_QUANTITY': {
-      const { productId, quantity } = action.payload;
-      if (quantity <= 0) {
-        return state.filter((item) => item.id !== productId);
-      }
-
-      return state.map((item) =>
-        item.id === productId ? { ...item, quantity } : item
-      );
-    }
-
-    default:
-      return state;
-  }
-}
-
-function CartProvider({ children }) {
-  const [cartItems, dispatchCart] = useReducer(cartReducer, [], getInitialCartItems);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
-    } catch (error) {
-      console.error('Failed to save cart items to localStorage:', error);
-    }
-  }, [cartItems]);
-
-  return (
-    <CartContext.Provider value={{ cartItems, dispatchCart }}>
-      {children}
-    </CartContext.Provider>
-  );
-}
-
-function useCart() {
-  const context = useContext(CartContext);
-  if (!context) {
-    throw new Error('useCart must be used within a CartProvider');
-  }
-  return context;
-}
 
 const AppContent = () => {
-  const [products, setProducts] = useState([]);
+  const { products, setProducts, isLoading, reviewsByProductId, handleAddReview } = useProducts();
   const { cartItems, dispatchCart } = useCart();
-  const [isLoading, setIsLoading] = useState(true);
-  const [reviewsByProductId, setReviewsByProductId] = useState({});
 
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        // Fetch real products with images from DummyJSON
-        const res = await fetch('https://dummyjson.com/products?limit=12');
-        const result = await res.json();
-        console.log(result);
-
-        // customized the API data to match our app shape
-        const productsFromApi = result?.products || [];
-        const normalizedProducts = productsFromApi.map((item) => ({
-          id: item.id,
-          name: item.title,
-          price: item.price ?? (Math.floor(Math.random() * 100) + 10),
-          stock: item.stock ?? 15,
-          maxStock: item.stock ?? 15,
-          image: item.thumbnail || item.images?.[0] || 'https://placehold.co/200x200?text=Product',
-        }));
-
-        setProducts(normalizedProducts);
-        console.log('Products set:', normalizedProducts);
-      } catch (err) {
-        console.error('Failed to fetch products:', err);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchProducts();
-  }, []);
-
-  const handleAddReview = (productId, review) => {
-    setReviewsByProductId((prev) => {
-     
-      console.log('previous obj', prev)
-      
-      const prevReviews = prev[productId] || [];
-      return {
-        ...prev,
-        [productId]: [review, ...prevReviews],
-      };
-    });
-  };
-  
   const handleAddToCart = (product, quantity) => {
     console.log('product', product)
     if (quantity <= 0) return;
@@ -223,12 +97,14 @@ const AppContent = () => {
       payload: { productId, quantity: safeNextQuantity },
     });
   };
-  
+
   return (
     <Router>
       <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/login" element={<Login />} />
         <Route
-          path="/"
+          path="/shop"
           element={
             <Home
               products={isLoading ? [] : products}
@@ -237,25 +113,46 @@ const AppContent = () => {
             />
           }
         />
-        <Route path="/add-product" element={<AddProduct products={products} setProducts={setProducts} />} />
+        <Route
+          path="/add-product"
+          element={(
+            <ProtectedRoute>
+              <AddProduct products={products} setProducts={setProducts} />
+            </ProtectedRoute>
+          )}
+        />
         <Route
           path="/cart"
           element={
-            <Cart
-              cartItems={cartItems}
-              onRemoveItem={handleRemoveFromCart}
-              onUpdateItemQuantity={handleUpdateCartQuantity}
+            <ProtectedRoute>
+              <Cart
+                cartItems={cartItems}
+                onRemoveItem={handleRemoveFromCart}
+                onUpdateItemQuantity={handleUpdateCartQuantity}
+              />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/products/:id"
+          element={
+            <ProductDetail
+              products={products}
+              onAddToCart={handleAddToCart}
+              reviewsByProductId={reviewsByProductId}
             />
           }
         />
         <Route
           path="/products/:productId/reviews"
           element={
-            <ProductReviews
-              products={products}
-              reviewsByProductId={reviewsByProductId}
-              onAddReview={handleAddReview}
-            />
+            <ProtectedRoute>
+              <ProductReviews
+                products={products}
+                reviewsByProductId={reviewsByProductId}
+                onAddReview={handleAddReview}
+              />
+            </ProtectedRoute>
           }
         />
         {/* <Route path="/test" element={<Test />} /> */}
@@ -267,9 +164,11 @@ const AppContent = () => {
 const App = () => {
   return (
     <ThemeProvider>
-      <CartProvider>
-        <AppContent />
-      </CartProvider>
+      <AuthProvider>
+        <CartProvider>
+          <AppContent />
+        </CartProvider>
+      </AuthProvider>
     </ThemeProvider>
   );
 };

@@ -80,7 +80,7 @@ function ProductReviews({ products, reviewsByProductId, onAddReview }) {
         <div className="add-product-form-container" style={{ maxWidth: 900 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <h2 style={{ marginBottom: 0, textAlign: 'left' }}>Product Reviews</h2>
-            <button className="cancel-btn" type="button" onClick={() => navigate('/')}>
+            <button className="cancel-btn" type="button" onClick={() => navigate('/shop')}>
               Back
             </button>
           </div>
