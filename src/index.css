@@ -1,0 +1,18 @@
+
+:root{
+    font-family: sans-serif;
+}
+body.light {
+  --bg: #ffffff;
+  --text: #000000;
+}
+
+body.dark {
+  --bg: #121212;
+  --text: #ffffff;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
